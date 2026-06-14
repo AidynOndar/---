@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+     <link rel="stylesheet" href="seat1.css">
+<meta charset="UTF-8">
+<title>Выбор зоны | Event-Space</title>
+</head>
+<body>
+
+<h1>Выберите свободную зону</h1>
+<p class="subtitle">Нажмите на интерEсующую вас область на схеме</p>
+
+<div class="map-container">
+    <svg viewBox="0 0 400 200">
+        <!-- Зона А -->
+        <g onclick="select(this.querySelector('.zone'), 'Зона А', 5000)">
+            <rect class="zone" x="10" y="10" width="100" height="80" />
+            <text x="60" y="55" font-size="12" fill="white" text-anchor="middle" style="pointer-events:none; font-weight:bold;">А (5к)</text>
+        </g>
+
+        <!-- Зона Б -->
+        <g onclick="select(this.querySelector('.zone'), 'Зона Б', 8000)">
+            <rect class="zone" x="130" y="10" width="100" height="80" />
+            <text x="180" y="55" font-size="12" fill="white" text-anchor="middle" style="pointer-events:none; font-weight:bold;">Б (8к)</text>
+        </g>
+
+        <!-- Занято -->
+        <g>
+            <rect class="zone occupied" x="250" y="10" width="100" height="80" />
+            <text x="300" y="55" font-size="12" fill="#94a3b8" text-anchor="middle" style="pointer-events:none;">Занято</text>
+        </g>
+
+        <!-- VIP Зона -->
+        <g onclick="select(this.querySelector('.zone'), 'VIP Зона', 15000)">
+            <rect class="zone" x="10" y="110" width="380" height="80" />
+            <text x="200" y="155" font-size="16" fill="white" text-anchor="middle" style="pointer-events:none; font-weight:bold;">VIP Зона (15к)</text>
+        </g>
+    </svg>
+
+    <h2 id="status">Ничего не выбрано</h2>
+</div>
+
+<a href="booking.html" id="nextBtn" class="btn hidden">Перейти к бронированию →</a>
+
+<script>
+function select(el, name, price) {
+    // Снимаем выделение со всех зон
+    document.querySelectorAll('.zone').forEach(z => z.classList.remove('selected'));
+    
+    // Добавляем класс выбранной зоне
+    el.classList.add('selected');
+    
+    // Обновляем текст
+    const statusEl = document.getElementById('status');
+    statusEl.innerText = name + " — " + price.toLocaleString() + " ₽";
+    statusEl.style.color = "#10b981"; // Меняем цвет на зеленый при выборе
+
+    // Показываем кнопку
+    document.getElementById('nextBtn').classList.remove('hidden');
+
+    // Сохраняем данные
+    sessionStorage.setItem('zoneName', name);
+    sessionStorage.setItem('zonePrice', price);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+     <link rel="stylesheet" href="booking.Css">
+    <meta charset="UTF-8">
+    <title>Бронирование</title>
+
+</head>
+<body>
+
+<div class="container">
+    <h1>Оформление заказа</h1>
+
+    <div class="summary-box">
+        <h3>Данные о заказе</h3>
+        <p><strong>Регион:</strong>г.Кызыл</p>
+        <p><strong>Адрес:</strong> Расположен в 46 км от Кызыла на берегу Енисея</p>
+        <p><strong>Дата:</strong> 25.06.2026</p>
+        <p><strong>Зона:</strong> <span id="disp-zone">-</span></p>
+        <p><strong>Кол-во человек:</strong> 10</p>
+    </div>
+
+    <div class="addon-list">
+        <h3>ШОУ ПРОГРАММЫ И ДОПОЛНИТЕЛЬНЫЕ УСЛУГИ</h3>
+        <div class="addon-item"><input type="checkbox" class="addon" data-price="9000" onchange="calc()">Песочное шоу 40 минут (+9000р).</div>
+        <div class="addon-item"><input type="checkbox" class="addon" data-price="8500" onchange="calc()">Тесла-шоу 20 минут  (+8500₽)</div>
+        <div class="addon-item"><input type="checkbox" class="addon" data-price="7500" onchange="calc()">Шоу собак 30 минут  (+7500₽)</div>
+        <div class="addon-item"><input type="checkbox" class="addon" data-price="7000" onchange="calc()"> Поролоновое шоу 30 минут (+7000₽)</div>
+        <div class="addon-item"><input type="checkbox" class="addon" data-price="5400" onchange="calc()">Бумажное шоу  20 минут (+5400р).</div>
+        <div class="addon-item"><input type="checkbox" class="addon" data-price="4900" onchange="calc()">Научное шоу 40  (+4900₽)</div>
+        <div class="addon-item"><input type="checkbox" class="addon" data-price="4500" onchange="calc()">Шоу мыльных пузырей 30 минут (+4500₽)</div>
+        <div class="addon-item"><input type="checkbox" class="addon" data-price="3200" onchange="calc()"> Профессиональный аквагрим 1 час (+3200₽)</div>
+          <div class="addon-item"><input type="checkbox" class="addon" data-price="3000" onchange="calc()"> Твистинг 30 минут (+3000₽)</div>
+    </div>
+
+    <div class="form-group">
+        <label>Комментарий к заказу</label>
+        <textarea rows="3"></textarea>
+    </div>
+
+    <div class="form-group">
+        <label>Ваш Email</label>
+        <input type="email" placeholder="example@mail.com" required>
+    </div>
+
+    <div class="total">Итого: <span id="total-price">0</span> ₽</div>
+
+    <button class="btn-submit" onclick="alert('Заказ успешно оформлен!')">Оформить бронирование</button>
+</div>
+
+<script>
+    let basePrice = parseInt(sessionStorage.getItem('zonePrice')) || 0;
+    document.getElementById('disp-zone').innerText = sessionStorage.getItem('zoneName') || "-";
+
+    function calc() {
+        let addons = 0;
+        document.querySelectorAll('.addon:checked').forEach(el => {
+            addons += parseInt(el.getAttribute('data-price'));
+        });
+        document.getElementById('total-price').innerText = (basePrice + addons);
+    }
+
+    // Инициализация при загрузке
+    window.onload = calc;
+</script>
+
+</body>
+</html>

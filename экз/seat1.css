@@ -1,0 +1,97 @@
+    :root {
+        --primary: #4f46e5;
+        --primary-hover: #4338ca;
+        --bg: #f8fafc;
+        --card-bg: #ffffff;
+        --text-main: #1e293b;
+        --text-muted: #64748b;
+        --accent: #f59e0b;
+        --success: #10b981;
+        --occupied: #e2e8f0;
+    }
+
+    body { 
+        font-family: 'Inter', -apple-system, sans-serif; 
+        text-align: center; 
+        padding: 40px 20px; 
+        background: var(--bg); 
+        color: var(--text-main);
+        margin: 0;
+    }
+
+    h1 { font-size: 2rem; margin-bottom: 8px; color: var(--text-main); }
+    
+    .map-container { 
+        background: var(--card-bg); 
+        padding: 40px; 
+        border-radius: 24px; 
+        box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04); 
+        max-width: 750px; 
+        margin: 0 auto; 
+    }
+
+    .subtitle { color: var(--text-muted); margin-bottom: 30px; font-size: 1.1rem; }
+
+    svg { width: 100%; height: auto; cursor: pointer; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.05)); }
+
+    /* Базовый стиль зоны */
+    .zone { 
+        fill: #e2e8f0; 
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+        stroke: #fff; 
+        stroke-width: 3; 
+        rx: 8; /* Скругление углов у rect */
+    }
+
+    /* Эффект наведения */
+    .zone:hover:not(.occupied) { 
+        fill: var(--accent); 
+        transform: translateY(-2px);
+    }
+
+    /* Состояние выбора */
+    .zone.selected { 
+        fill: var(--primary) !important; 
+        stroke: #c7d2fe;
+        filter: drop-shadow(0 0 8px rgba(79, 70, 229, 0.4));
+    }
+
+    /* Занятая зона */
+    .occupied { 
+        fill: var(--occupied); 
+        cursor: not-allowed; 
+    }
+
+    /* Статус выбора */
+    #status { 
+        margin-top: 30px; 
+        font-size: 1.5rem; 
+        font-weight: 700; 
+        min-height: 2rem;
+        color: var(--primary);
+    }
+
+    /* Кнопка */
+    .btn { 
+        background: var(--primary); 
+        color: white; 
+        text-decoration: none; 
+        padding: 16px 40px; 
+        border-radius: 12px; 
+        font-weight: 600; 
+        font-size: 1.1rem;
+        display: inline-block; 
+        margin-top: 30px; 
+        transition: all 0.2s;
+        box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.4);
+    }
+
+    .btn:hover { 
+        background: var(--primary-hover); 
+        transform: translateY(-2px);
+        box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.4);
+    }
+
+    .btn:active { transform: translateY(0); }
+
+    .hidden { display: none; }
